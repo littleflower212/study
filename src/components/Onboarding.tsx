@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { initProgress } from '../services/progressService';
+import { SubjectIcon } from './AppIcon';
 
 interface Props {
   onComplete: () => void;
@@ -17,7 +18,9 @@ export default function Onboarding({ onComplete }: Props) {
 
   return (
     <div className="onboarding">
-      <div className="onboarding-emoji">⭐</div>
+      <div className="onboarding-icon">
+        <SubjectIcon name="star" bg="#fef3c7" color="#f59e0b" size={36} />
+      </div>
       <h1>小星星启蒙学</h1>
       <p>
         英语、拼音、数学<br />
@@ -31,7 +34,7 @@ export default function Onboarding({ onComplete }: Props) {
         onKeyDown={(e) => e.key === 'Enter' && handleStart()}
       />
       <button className="btn btn-primary btn-block" onClick={handleStart} disabled={!name.trim()}>
-        开始学习 🚀
+        开始学习
       </button>
     </div>
   );

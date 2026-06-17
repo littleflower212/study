@@ -3,6 +3,7 @@ import type { UserProgress } from '../types';
 import { ALPHABET } from '../data/alphabet';
 import { speakLetter } from '../services/speech';
 import LearnView from '../components/LearnView';
+import VisualIcon from '../components/VisualIcon';
 import type { DailyTaskItem } from '../types';
 
 interface Props {
@@ -52,7 +53,9 @@ export default function AlphabetPage({ progress }: Props) {
             }}
           >
             <div className="alphabet-letter">{letter.letter}</div>
-            <div className="alphabet-emoji">{letter.exampleEmoji}</div>
+            <div className="alphabet-emoji">
+              <VisualIcon emoji={letter.exampleEmoji} size={36} alt={letter.exampleWord} />
+            </div>
           </div>
         ))}
       </div>

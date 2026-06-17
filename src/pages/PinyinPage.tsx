@@ -2,6 +2,7 @@ import { useState } from 'react';
 import type { UserProgress } from '../types';
 import { INITIALS, FINALS, WHOLE_SYLLABLES, PINYIN_CATEGORY_LABELS } from '../data/pinyin';
 import PinyinLearnView from '../components/PinyinLearnView';
+import VisualIcon from '../components/VisualIcon';
 import type { PinyinItem } from '../types';
 
 interface Props {
@@ -40,7 +41,7 @@ export default function PinyinPage({ progress }: Props) {
     <div>
       <h2 className="page-title">拼音 🀄</h2>
       <p className="page-subtitle">
-        已学会 {learnedCount}/{totalCount} 个
+        口诀朗朗上口，拼读超好玩！已学会 {learnedCount}/{totalCount} 个
       </p>
       <div className="progress-bar">
         <div className="progress-fill" style={{ width: `${(learnedCount / totalCount) * 100}%` }} />
@@ -66,7 +67,9 @@ export default function PinyinPage({ progress }: Props) {
             onClick={() => setActive(py)}
           >
             <div className="alphabet-letter">{py.symbol}</div>
-            <div className="alphabet-emoji">{py.exampleEmoji}</div>
+            <div className="alphabet-emoji">
+              <VisualIcon emoji={py.exampleEmoji} size={36} alt={py.exampleWord} />
+            </div>
           </div>
         ))}
       </div>

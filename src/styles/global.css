@@ -330,7 +330,116 @@ button {
 }
 
 .nav-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   font-size: 1.5rem;
+}
+
+.visual-icon {
+  display: inline-block;
+  object-fit: contain;
+  vertical-align: middle;
+}
+
+.visual-icon-fallback {
+  display: inline-block;
+  line-height: 1;
+}
+
+.subject-icon-wrap {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.stat-value-inline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.section-title-icon {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.section-title-icon .subject-icon-wrap {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+}
+
+.learn-emoji-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--secondary);
+}
+
+.task-check-icon {
+  color: var(--text-light);
+}
+
+.task-check-icon.done {
+  color: var(--green);
+}
+
+.empty-state-icon {
+  display: flex;
+  justify-content: center;
+  color: var(--primary);
+}
+
+.onboarding-icon {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.onboarding-icon .subject-icon-wrap {
+  width: 80px;
+  height: 80px;
+  border-radius: 24px;
+}
+
+.chest-icon-wrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 8px;
+}
+
+.chest-icon-wrap .subject-icon-wrap {
+  width: 72px;
+  height: 72px;
+  border-radius: 20px;
+}
+
+.game-result-icon {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 12px;
+  color: #f59e0b;
+}
+
+.game-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.game-listen-btn {
+  color: white;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .task-item {
@@ -391,7 +500,10 @@ button {
 }
 
 .learn-emoji {
-  font-size: 5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 80px;
   margin-bottom: 16px;
   animation: bounce 2s infinite;
 }
@@ -420,6 +532,18 @@ button {
   font-weight: 700;
   color: var(--secondary);
   margin-bottom: 16px;
+}
+
+.learn-fun-tip {
+  background: linear-gradient(135deg, #fff7ed, #fef3c7);
+  border-left: 4px solid #f59e0b;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: #92400e;
+  margin: 0 0 12px;
+  text-align: left;
 }
 
 .learn-example {
@@ -632,8 +756,11 @@ button {
 }
 
 .alphabet-emoji {
-  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   margin-top: 2px;
+  min-height: 36px;
 }
 
 .song-list-item {
@@ -799,6 +926,34 @@ button {
   border-radius: 50px;
   margin-left: 6px;
   vertical-align: middle;
+}
+
+.bottom-nav-4 .nav-item {
+  padding: 8px 12px;
+  font-size: 0.75rem;
+}
+
+.bottom-nav-4 .nav-icon {
+  font-size: 1.45rem;
+}
+
+.learn-subject-card {
+  width: 100%;
+  text-align: left;
+  border: none;
+  font-family: inherit;
+}
+
+.learn-hub-tip {
+  margin-top: 20px;
+  background: linear-gradient(135deg, #f0fdf4, #ecfdf5);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.learn-hub-tip p {
+  margin-top: 6px;
+  color: var(--text-light);
 }
 
 .bottom-nav-5 .nav-item {
@@ -1055,15 +1210,6 @@ button {
 
 .math-lesson-item:active {
   transform: scale(0.98);
-}
-
-.bottom-nav-6 .nav-item {
-  padding: 6px 4px;
-  font-size: 0.62rem;
-}
-
-.bottom-nav-6 .nav-icon {
-  font-size: 1.2rem;
 }
 
 /* ===== 听音小游戏 ===== */

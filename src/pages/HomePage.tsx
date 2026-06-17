@@ -7,6 +7,7 @@ import LearnView from '../components/LearnView';
 import PinyinLearnView from '../components/PinyinLearnView';
 import MathLearnView from '../components/MathLearnView';
 import DailyChest from '../components/DailyChest';
+import AppIcon, { SubjectIcon, type AppIconName } from '../components/AppIcon';
 
 interface Props {
   progress: UserProgress;
@@ -83,11 +84,20 @@ export default function HomePage({ progress, onProgressUpdate }: Props) {
     );
   }
 
-  const renderSection = (title: string, emoji: string, items: DailyTaskItem[]) => {
+  const renderSection = (title: string, icon: AppIconName, items: DailyTaskItem[]) => {
     if (items.length === 0) return null;
+    const iconStyle =
+      icon === 'english'
+        ? { bg: '#eff6ff', color: '#2563eb' }
+        : icon === 'pinyin'
+          ? { bg: '#fdf2f8', color: '#db2777' }
+          : { bg: '#fffbeb', color: '#d97706' };
     return (
       <>
-        <h3 className="section-title">{emoji} {title}</h3>
+        <h3 className="section-title section-title-icon">
+          <SubjectIcon name={icon} bg={iconStyle.bg} color={iconStyle.color} size={20} />
+          {title}
+        </h3>
         {items.map((item) => (
           <TaskCard key={item.id} item={item} onClick={() => setActiveItem(item)} />
         ))}
@@ -103,14 +113,18 @@ export default function HomePage({ progress, onProgressUpdate }: Props) {
           <p>今天是第 {task.dayIndex + 1} 天 · {task.phaseLabel}</p>
         </div>
         {progress.streak > 0 && (
-          <div className="streak-badge">🔥 {progress.streak}天</div>
+          <div className="streak-badge stat-value-inline">
+            <AppIcon name="fire" size={16} /> {progress.streak}天
+          </div>
         )}
       </div>
 
       <div className="card">
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <span style={{ fontWeight: 700 }}>今日进度</span>
-          <span className="stars">⭐ {progress.totalStars}</span>
+          <span className="stars stat-value-inline">
+            <AppIcon name="star" size={18} /> {progress.totalStars}
+          </span>
         </div>
         <div className="progress-bar">
           <div className="progress-fill" style={{ width: `${progressPct}%` }} />
@@ -129,14 +143,16 @@ export default function HomePage({ progress, onProgressUpdate }: Props) {
 
       {task.items.length === 0 ? (
         <div className="card" style={{ textAlign: 'center', padding: 32 }}>
-          <div style={{ fontSize: '3rem' }}>🎉</div>
+          <div className="empty-state-icon">
+            <AppIcon name="celebrate" size={56} />
+          </div>
           <p style={{ marginTop: 12, fontWeight: 700 }}>今天没有新任务啦！</p>
         </div>
       ) : (
         <>
-          {renderSection('英语', '🔤', englishItems)}
-          {renderSection('拼音', '🀄', pinyinItems)}
-          {renderSection('数学', '🔢', mathItems)}
+          {renderSection('英语', 'english', englishItems)}
+          {renderSection('拼音', 'pinyin', pinyinItems)}
+          {renderSection('数学', 'math', mathItems)}
         </>
       )}
 

@@ -2,6 +2,9 @@ import { useEffect, useState } from 'react';
 import type { GameMode, UserProgress } from '../types';
 import { generateGameRound, getGameModeLabel, playQuestionAudio } from '../services/gameService';
 import { addGameStars } from '../services/progressService';
+import VisualIcon from './VisualIcon';
+import AppIcon, { SubjectIcon } from './AppIcon';
+import { Volume2 } from 'lucide-react';
 
 interface Props {
   mode: GameMode;
@@ -62,7 +65,7 @@ export default function ListenGame({ mode, progress, onFinish, onBack }: Props) 
       <div className="game-screen">
         <button className="back-btn" onClick={onBack}>← 返回</button>
         <div className="card game-empty">
-          <div style={{ fontSize: '3rem' }}>📚</div>
+          <SubjectIcon name="library" bg="#eff6ff" color="#2563eb" size={32} />
           <p>先学几个单词或拼音再来玩吧！</p>
         </div>
       </div>
@@ -74,11 +77,13 @@ export default function ListenGame({ mode, progress, onFinish, onBack }: Props) 
     return (
       <div className="game-screen">
         <div className="card game-result">
-          <div className="game-result-emoji">{perfect ? '🏆' : '🎉'}</div>
+          <div className="game-result-icon">
+            <AppIcon name={perfect ? 'trophy' : 'celebrate'} size={64} />
+          </div>
           <h2>{perfect ? '全对太棒了！' : '闯关完成！'}</h2>
           <p>答对 {score}/{total} 题</p>
-          <p className="game-result-stars">
-            获得 ⭐ {score}{perfect ? ' + 3 全对奖励' : ''}
+          <p className="game-result-stars stat-value-inline">
+            获得 <AppIcon name="star" size={18} /> {score}{perfect ? ' + 3 全对奖励' : ''}
           </p>
           <button className="btn btn-primary" onClick={onBack}>继续玩</button>
         </div>
@@ -102,7 +107,7 @@ export default function ListenGame({ mode, progress, onFinish, onBack }: Props) 
             onClick={handleReplay}
             aria-label="再听一次"
           >
-            🔊
+            <Volume2 size={36} strokeWidth={2.2} />
           </button>
           <p className="game-prompt">{current.promptLabel}</p>
           <p className="game-hint">点喇叭再听一次</p>
@@ -119,7 +124,7 @@ export default function ListenGame({ mode, progress, onFinish, onBack }: Props) 
               }`}
               onClick={() => handleSelect(opt.id)}
             >
-              <span className="game-option-emoji">{opt.emoji}</span>
+              <VisualIcon emoji={opt.emoji} size={44} alt={opt.label} className="game-option-img" />
               <span className="game-option-label">{opt.label}</span>
             </button>
           ))}

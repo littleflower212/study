@@ -5,6 +5,7 @@ import {
   hasOpenedChestToday,
   openDailyChest,
 } from '../services/progressService';
+import AppIcon, { SubjectIcon } from './AppIcon';
 
 interface Props {
   progress: UserProgress;
@@ -33,18 +34,29 @@ export default function DailyChest({ progress, taskDate, allDone, onOpen }: Prop
 
   if (!allDone && !opened) return null;
 
+  const chestIcon = opened ? 'celebrate' : canOpen ? 'gift' : 'lock';
+
   return (
     <div className={`card daily-chest-card ${canOpen ? 'ready' : ''} ${opened ? 'opened' : ''}`}>
       <div className="daily-chest-header">
-        <span className="daily-chest-title">🎁 每日宝箱</span>
+        <span className="daily-chest-title stat-value-inline">
+          <AppIcon name="gift" size={20} /> 每日宝箱
+        </span>
         {opened && bonus !== null && (
-          <span className="daily-chest-badge">已领取 +{bonus}⭐</span>
+          <span className="daily-chest-badge stat-value-inline">
+            已领取 +{bonus} <AppIcon name="star" size={14} />
+          </span>
         )}
       </div>
 
       <div className={`daily-chest-body ${opening ? 'shake' : ''}`}>
-        <div className={`chest-icon ${opening ? 'open' : ''} ${opened ? 'done' : ''}`}>
-          {opened ? '🎉' : canOpen ? '🎁' : '🔒'}
+        <div className={`chest-icon-wrap ${opening ? 'open' : ''} ${opened ? 'done' : ''}`}>
+          <SubjectIcon
+            name={chestIcon}
+            bg={canOpen ? '#fef3c7' : '#f3f4f6'}
+            color={canOpen ? '#d97706' : '#9ca3af'}
+            size={32}
+          />
         </div>
 
         {opened ? (
@@ -63,9 +75,9 @@ export default function DailyChest({ progress, taskDate, allDone, onOpen }: Prop
 
       {opening && (
         <div className="chest-sparkles">
-          {['✨', '⭐', '💫', '🌟'].map((s, i) => (
+          {[0, 1, 2, 3].map((i) => (
             <span key={i} className="sparkle" style={{ animationDelay: `${i * 0.15}s` }}>
-              {s}
+              <AppIcon name="sparkle" size={24} />
             </span>
           ))}
         </div>

@@ -3,6 +3,7 @@ import type { UserProgress } from './types';
 import { loadProgress } from './services/progressService';
 import Onboarding from './components/Onboarding';
 import HomePage from './pages/HomePage';
+import LearnPage, { type LearnSubject } from './pages/LearnPage';
 import PinyinPage from './pages/PinyinPage';
 import MathPage from './pages/MathPage';
 import EnglishPage from './pages/EnglishPage';
@@ -11,15 +12,16 @@ import SongsPage from './pages/SongsPage';
 import ProgressPage from './pages/ProgressPage';
 import GamePage from './pages/GamePage';
 import InstallBanner from './components/InstallBanner';
+import AppIcon, { type AppIconName } from './components/AppIcon';
 import { isNativeApp } from './utils/platform';
 
-type Tab = 'home' | 'pinyin' | 'english' | 'math' | 'game' | 'profile';
-type EnglishSub = 'hub' | 'alphabet' | 'songs';
+type Tab = 'home' | 'learn' | 'game' | 'profile';
+type LearnView = 'hub' | LearnSubject | 'alphabet' | 'songs';
 
 export default function App() {
   const [progress, setProgress] = useState<UserProgress | null>(null);
   const [tab, setTab] = useState<Tab>('home');
-  const [englishSub, setEnglishSub] = useState<EnglishSub>('hub');
+  const [learnView, setLearnView] = useState<LearnView>('hub');
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
@@ -34,39 +36,72 @@ export default function App() {
     return <Onboarding onComplete={() => setProgress(loadProgress())} />;
   }
 
-  const tabs: { id: Tab; icon: string; label: string }[] = [
-    { id: 'home', icon: '🏠', label: '今日' },
-    { id: 'pinyin', icon: '🀄', label: '拼音' },
-    { id: 'english', icon: '🔤', label: '英语' },
-    { id: 'math', icon: '🔢', label: '数学' },
-    { id: 'game', icon: '🎮', label: '游戏' },
-    { id: 'profile', icon: '⭐', label: '我的' },
+  const tabs: { id: Tab; icon: AppIconName; label: string }[] = [
+    { id: 'home', icon: 'home', label: '今日' },
+    { id: 'learn', icon: 'learn', label: '课程' },
+    { id: 'game', icon: 'game', label: '游戏' },
+    { id: 'profile', icon: 'profile', label: '我的' },
   ];
 
   const handleTabChange = (id: Tab) => {
     setTab(id);
-    if (id === 'english') setEnglishSub('hub');
+    if (id === 'learn') setLearnView('hub');
   };
 
-  const renderEnglish = () => {
-    if (englishSub === 'alphabet') {
+  const renderLearn = () => {
+    if (learnView === 'pinyin') {
       return (
         <>
-          <button className="back-btn" onClick={() => setEnglishSub('hub')}>← 英语</button>
+          <button className="back-btn" onClick={() => setLearnView('hub')}>← 课程</button>
+          <PinyinPage progress={progress} />
+        </>
+      );
+    }
+
+    if (learnView === 'math') {
+      return (
+        <>
+          <button className="back-btn" onClick={() => setLearnView('hub')}>← 课程</button>
+          <MathPage progress={progress} />
+        </>
+      );
+    }
+
+    if (learnView === 'alphabet') {
+      return (
+        <>
+          <button className="back-btn" onClick={() => setLearnView('english')}>← 英语</button>
           <AlphabetPage progress={progress} />
         </>
       );
     }
-    if (englishSub === 'songs') {
+
+    if (learnView === 'songs') {
       return (
         <>
-          <button className="back-btn" onClick={() => setEnglishSub('hub')}>← 英语</button>
+          <button className="back-btn" onClick={() => setLearnView('english')}>← 英语</button>
           <SongsPage progress={progress} />
         </>
       );
     }
+
+    if (learnView === 'english') {
+      return (
+        <>
+          <button className="back-btn" onClick={() => setLearnView('hub')}>← 课程</button>
+          <EnglishPage
+            progress={progress}
+            onNavigate={(page) => setLearnView(page)}
+          />
+        </>
+      );
+    }
+
     return (
-      <EnglishPage progress={progress} onNavigate={(page) => setEnglishSub(page)} />
+      <LearnPage
+        progress={progress}
+        onNavigate={(subject) => setLearnView(subject)}
+      />
     );
   };
 
@@ -77,23 +112,23 @@ export default function App() {
         {tab === 'home' && (
           <HomePage progress={progress} onProgressUpdate={setProgress} />
         )}
-        {tab === 'pinyin' && <PinyinPage progress={progress} />}
-        {tab === 'english' && renderEnglish()}
-        {tab === 'math' && <MathPage progress={progress} />}
+        {tab === 'learn' && renderLearn()}
         {tab === 'game' && (
           <GamePage progress={progress} onProgressUpdate={setProgress} />
         )}
         {tab === 'profile' && <ProgressPage progress={progress} />}
       </div>
 
-      <nav className="bottom-nav bottom-nav-6">
+      <nav className="bottom-nav bottom-nav-4">
         {tabs.map((t) => (
           <button
             key={t.id}
             className={`nav-item ${tab === t.id ? 'active' : ''}`}
             onClick={() => handleTabChange(t.id)}
           >
-            <span className="nav-icon">{t.icon}</span>
+            <span className="nav-icon">
+              <AppIcon name={t.icon} size={26} />
+            </span>
             {t.label}
           </button>
         ))}

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import type { UserProgress } from '../types';
 import { MATH_LESSONS, MATH_CATEGORY_LABELS, getMathByCategory } from '../data/math';
 import MathLearnView from '../components/MathLearnView';
+import VisualIcon from '../components/VisualIcon';
 import type { MathLesson, MathCategory } from '../types';
 
 interface Props {
@@ -63,7 +64,9 @@ export default function MathPage({ progress }: Props) {
             className={`math-lesson-item ${learnedSet.has(lesson.id) ? 'learned' : ''}`}
             onClick={() => setActive(lesson)}
           >
-            <div className="task-emoji">{lesson.emoji}</div>
+            <div className="task-emoji">
+              <VisualIcon emoji={lesson.emoji} size={40} alt={lesson.title} />
+            </div>
             <div className="task-info">
               <div className="task-title">{lesson.title}</div>
               <div className="task-desc">{lesson.description}</div>

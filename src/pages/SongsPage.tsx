@@ -2,6 +2,7 @@ import { useState } from 'react';
 import type { UserProgress } from '../types';
 import { SONGS } from '../data/songs';
 import LearnView from '../components/LearnView';
+import VisualIcon from '../components/VisualIcon';
 import type { DailyTaskItem } from '../types';
 
 interface Props {
@@ -42,7 +43,9 @@ export default function SongsPage({ progress }: Props) {
             })
           }
         >
-          <div className="task-emoji">{song.emoji}</div>
+          <div className="task-emoji">
+            <VisualIcon emoji={song.emoji} size={40} alt={song.titleCn} />
+          </div>
           <div className="task-info">
             <div className="task-title">{song.titleCn}</div>
             <div className="task-desc">{song.title}</div>

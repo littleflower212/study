@@ -4,6 +4,7 @@ import { ALL_PINYIN } from '../data/pinyin';
 import { MATH_LESSONS } from '../data/math';
 import { getWeekTasks } from '../services/planService';
 import InstallGuide from '../components/InstallGuide';
+import AppIcon from '../components/AppIcon';
 import { isNativeApp } from '../utils/platform';
 
 interface Props {
@@ -15,7 +16,7 @@ export default function ProgressPage({ progress }: Props) {
 
   return (
     <div>
-      <h2 className="page-title">学习进度 📊</h2>
+      <h2 className="page-title">学习进度</h2>
       <p className="page-subtitle">
         {progress.childName} 的学习成果
         {isNativeApp && <span className="native-badge"> App 版</span>}
@@ -35,7 +36,9 @@ export default function ProgressPage({ progress }: Props) {
           <div className="stat-label">字母 / {ALPHABET.length}</div>
         </div>
         <div className="stat-card">
-          <div className="stat-value">⭐ {progress.totalStars}</div>
+          <div className="stat-value stat-value-inline">
+            <AppIcon name="star" size={20} /> {progress.totalStars}
+          </div>
           <div className="stat-label">累计星星</div>
         </div>
       </div>

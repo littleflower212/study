@@ -1,4 +1,5 @@
 import type { UserProgress } from '../types';
+import AppIcon, { SubjectIcon } from '../components/AppIcon';
 
 interface Props {
   progress: UserProgress;
@@ -13,12 +14,12 @@ export default function EnglishPage({ progress, onNavigate }: Props) {
 
   return (
     <div>
-      <h2 className="page-title">英语 🔤</h2>
-      <p className="page-subtitle">字母 · 单词 · 句子 · 儿歌</p>
+      <h2 className="page-title">英语</h2>
+      <p className="page-subtitle">边玩边学！字母蹦蹦跳，单词真好玩～</p>
 
       <div className="subject-cards">
         <div className="subject-card" onClick={() => onNavigate('alphabet')}>
-          <div className="subject-card-emoji">🔤</div>
+          <SubjectIcon name="english" bg="#eff6ff" color="#2563eb" />
           <div className="subject-card-info">
             <div className="subject-card-title">字母表</div>
             <div className="subject-card-desc">
@@ -29,7 +30,7 @@ export default function EnglishPage({ progress, onNavigate }: Props) {
         </div>
 
         <div className="subject-card" onClick={() => onNavigate('songs')}>
-          <div className="subject-card-emoji">🎵</div>
+          <SubjectIcon name="music" bg="#f5f3ff" color="#7c3aed" />
           <div className="subject-card-info">
             <div className="subject-card-title">英语儿歌</div>
             <div className="subject-card-desc">
@@ -40,7 +41,7 @@ export default function EnglishPage({ progress, onNavigate }: Props) {
         </div>
 
         <div className="subject-card subject-card-static">
-          <div className="subject-card-emoji">📚</div>
+          <SubjectIcon name="library" bg="#f0fdf4" color="#16a34a" />
           <div className="subject-card-info">
             <div className="subject-card-title">单词库</div>
             <div className="subject-card-desc">
@@ -51,7 +52,9 @@ export default function EnglishPage({ progress, onNavigate }: Props) {
       </div>
 
       <div className="card" style={{ marginTop: 16, textAlign: 'center' }}>
-        <div className="stat-value">⭐ {englishStars}</div>
+        <div className="stat-value stat-value-inline">
+          <AppIcon name="star" size={22} /> {englishStars}
+        </div>
         <div className="stat-label">英语星星</div>
       </div>
     </div>

@@ -1,6 +1,8 @@
 import type { PinyinItem } from '../types';
 import { speakPinyinMnemonic, speakPinyinExample, speakPinyinBlend } from '../services/pinyinSpeech';
 import { PINYIN_CATEGORY_LABELS } from '../data/pinyin';
+import { getPinyinFun } from '../data/funContent';
+import VisualIcon from './VisualIcon';
 
 interface Props {
   item: PinyinItem;
@@ -11,22 +13,26 @@ interface Props {
 
 export default function PinyinLearnView({ item, onComplete, onBack, completed }: Props) {
   const categoryLabel = PINYIN_CATEGORY_LABELS[item.category];
+  const fun = getPinyinFun(item.id);
 
   return (
     <div>
       <button className="back-btn" onClick={onBack}>← 返回</button>
       <div className="card learn-card">
         <div className="badge badge-pinyin">{categoryLabel}</div>
-        <div className="learn-emoji">{item.exampleEmoji}</div>
+        <div className="learn-emoji">
+          <VisualIcon emoji={item.exampleEmoji} size={72} alt={item.exampleWord} />
+        </div>
         <div className="learn-main pinyin-symbol">{item.symbol}</div>
         <div className="learn-phonetic">{item.examplePinyin}</div>
         <div className="learn-meaning">{item.exampleWord}</div>
 
-        <div className="pinyin-mnemonic">{item.mnemonic}</div>
+        <div className="pinyin-mnemonic">🎵 {item.mnemonic}</div>
+        {fun?.funTip && <div className="learn-fun-tip">💡 {fun.funTip}</div>}
 
         <div className="speak-buttons">
           <button className="btn btn-speak btn-speak-primary" onClick={() => speakPinyinExample(item)}>
-            🔊 听读音
+            🔊 标准读音
           </button>
           <button className="btn btn-speak btn-speak-secondary" onClick={() => speakPinyinMnemonic(item)}>
             听口诀
@@ -43,7 +49,7 @@ export default function PinyinLearnView({ item, onComplete, onBack, completed }:
               <span className="pinyin-blend-result">{item.blendResult}</span>
             </div>
             <div className="pinyin-blend-word">
-              {item.blendEmoji} {item.blendWord}
+              <VisualIcon emoji={item.blendEmoji ?? '✨'} size={28} alt={item.blendWord} /> {item.blendWord}
             </div>
             <button className="btn btn-speak btn-speak-primary" onClick={() => speakPinyinBlend(item)}>
               🔊 听拼读

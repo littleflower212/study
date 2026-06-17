@@ -1,5 +1,9 @@
 import type { PinyinItem } from '../types';
-import { getPinyinBlendUrl, getPinyinSymbolUrl, playPinyinUrls } from './pinyinAudio';
+import {
+  getPinyinBlendUrls,
+  getPinyinSymbolUrls,
+  playPinyinUrls,
+} from './pinyinAudio';
 
 const CHINESE_VOICES = ['Tingting', 'Sinji', 'Meijia', 'Ting-Ting'];
 
@@ -19,7 +23,7 @@ function loadVoices(): Promise<SpeechSynthesisVoice[]> {
   return voicesReady;
 }
 
-async function speakChineseFallback(text: string): Promise<void> {
+async function speakChinese(text: string): Promise<void> {
   if (!('speechSynthesis' in window) || !text.trim()) return;
 
   const voices = await loadVoices();
@@ -32,31 +36,29 @@ async function speakChineseFallback(text: string): Promise<void> {
   const utterance = new SpeechSynthesisUtterance(text);
   utterance.lang = 'zh-CN';
   if (voice) utterance.voice = voice;
-  utterance.rate = 0.75;
+  utterance.rate = 0.72;
   window.speechSynthesis.speak(utterance);
 }
 
-/** 读拼音符号（声母/韵母/整体认读）— 本地标准录音 */
+/** 读拼音符号 — 线上标准录音优先 */
 export async function speakPinyinSymbol(item: PinyinItem): Promise<void> {
-  const ok = await playPinyinUrls([getPinyinSymbolUrl(item)]);
-  if (!ok) console.warn(`拼音音频缺失: ${item.id}.mp3，请运行 npm run generate:pinyin-audio`);
+  const ok = await playPinyinUrls(getPinyinSymbolUrls(item));
+  if (!ok) console.warn(`拼音音频加载失败: ${item.symbol}`);
 }
 
-/** 读例字 — 播放拼音符号标准读音 */
 export function speakPinyinExample(item: PinyinItem): void {
   void speakPinyinSymbol(item);
 }
 
-/** 读口诀 — TTS */
+/** 读趣味口诀 */
 export function speakPinyinMnemonic(item: PinyinItem): void {
-  void speakChineseFallback(item.mnemonic);
+  void speakChinese(item.mnemonic);
 }
 
-/** 读拼读 — 本地音节录音 */
+/** 读拼读 — 线上音节录音 */
 export async function speakPinyinBlend(item: PinyinItem): Promise<void> {
-  const blendUrl = getPinyinBlendUrl(item);
-  if (!blendUrl) return;
-
-  const ok = await playPinyinUrls([blendUrl]);
-  if (!ok) console.warn(`拼读音频缺失: blend/${item.id}.mp3`);
+  const urls = getPinyinBlendUrls(item);
+  if (urls.length === 0) return;
+  const ok = await playPinyinUrls(urls);
+  if (!ok) console.warn(`拼读音频加载失败: ${item.blendResult}`);
 }

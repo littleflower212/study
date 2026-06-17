@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { MathLesson } from '../types';
 import { MATH_CATEGORY_LABELS } from '../data/math';
+import VisualIcon from './VisualIcon';
 
 interface Props {
   lesson: MathLesson;
@@ -40,13 +41,17 @@ export default function MathLearnView({ lesson, onComplete, onBack, completed }:
             <>
               <div className="math-emoji-row small">
                 {Array.from({ length: data.a ?? 0 }).map((_, i) => (
-                  <span key={`a${i}`} className="math-emoji-item">{lesson.emoji}</span>
+                  <span key={`a${i}`} className="math-emoji-item">
+                    <VisualIcon emoji={lesson.emoji} size={28} alt="" />
+                  </span>
                 ))}
               </div>
               <div className="math-op">+</div>
               <div className="math-emoji-row small">
                 {Array.from({ length: data.b ?? 0 }).map((_, i) => (
-                  <span key={`b${i}`} className="math-emoji-item">{lesson.emoji}</span>
+                  <span key={`b${i}`} className="math-emoji-item">
+                    <VisualIcon emoji={lesson.emoji} size={28} alt="" />
+                  </span>
                 ))}
               </div>
             </>
@@ -54,7 +59,9 @@ export default function MathLearnView({ lesson, onComplete, onBack, completed }:
             <>
               <div className="math-emoji-row small">
                 {Array.from({ length: data.a ?? 0 }).map((_, i) => (
-                  <span key={i} className="math-emoji-item">{lesson.emoji}</span>
+                  <span key={i} className="math-emoji-item">
+                    <VisualIcon emoji={lesson.emoji} size={28} alt="" />
+                  </span>
                 ))}
               </div>
               <div className="math-op">拿走 {data.b} 个</div>
@@ -82,7 +89,9 @@ export default function MathLearnView({ lesson, onComplete, onBack, completed }:
           <div className="math-visual">
             <div className={`math-emoji-row ${(data.countTarget ?? 0) > 10 ? 'compact' : ''}`}>
               {Array.from({ length: data.countTarget ?? 0 }).map((_, i) => (
-                <span key={i} className="math-emoji-item">{data.countEmoji}</span>
+                <span key={i} className="math-emoji-item">
+                  <VisualIcon emoji={data.countEmoji ?? lesson.emoji} size={28} alt="" />
+                </span>
               ))}
             </div>
             <div className="math-visual-hint">数一数有几个？</div>
@@ -164,7 +173,9 @@ export default function MathLearnView({ lesson, onComplete, onBack, completed }:
       <button className="back-btn" onClick={onBack}>← 返回</button>
       <div className="card learn-card">
         <div className="badge badge-math">{MATH_CATEGORY_LABELS[lesson.category]}</div>
-        <div className="learn-emoji">{lesson.emoji}</div>
+        <div className="learn-emoji">
+          <VisualIcon emoji={lesson.emoji} size={72} alt={lesson.title} />
+        </div>
         <div className="learn-main math-title">{lesson.title}</div>
 
         {renderVisual()}

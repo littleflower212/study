@@ -1,5 +1,7 @@
 import type { DailyTaskItem } from '../types';
 import { PINYIN_CATEGORY_LABELS } from '../data/pinyin';
+import VisualIcon from './VisualIcon';
+import AppIcon from './AppIcon';
 
 const TYPE_LABELS: Record<string, string> = {
   alphabet: '学字母',
@@ -41,6 +43,8 @@ export default function TaskCard({ item, onClick }: Props) {
     return '📖';
   };
 
+  const getEmojiAlt = () => getTitle();
+
   const getTitle = () => {
     if (item.math) return item.math.title;
     if (item.pinyin) return item.pinyin.symbol;
@@ -66,7 +70,9 @@ export default function TaskCard({ item, onClick }: Props) {
 
   return (
     <div className={`task-item ${item.completed ? 'done' : ''}`} onClick={onClick}>
-      <div className="task-emoji">{getEmoji()}</div>
+      <div className="task-emoji">
+        <VisualIcon emoji={getEmoji()} size={40} alt={getEmojiAlt()} />
+      </div>
       <div className="task-info">
         <div style={{ marginBottom: 4 }}>
           <span className={`badge ${TYPE_BADGE[item.type]}`}>{TYPE_LABELS[item.type]}</span>
@@ -74,7 +80,13 @@ export default function TaskCard({ item, onClick }: Props) {
         <div className="task-title">{getTitle()}</div>
         <div className="task-desc">{getDesc()}</div>
       </div>
-      <div className="task-check">{item.completed ? '✅' : '▶️'}</div>
+      <div className="task-check">
+        {item.completed ? (
+          <AppIcon name="check" size={22} className="task-check-icon done" />
+        ) : (
+          <AppIcon name="play" size={20} className="task-check-icon" />
+        )}
+      </div>
     </div>
   );
 }
