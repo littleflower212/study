@@ -1,13 +1,13 @@
-import { useState } from 'react';
-import { initProgress } from '../services/progressService';
-import { SubjectIcon } from './AppIcon';
+import { useState } from "react";
+import { initProgress } from "../services/progressService";
+import { SubjectIcon } from "./AppIcon";
 
 interface Props {
   onComplete: () => void;
 }
 
 export default function Onboarding({ onComplete }: Props) {
-  const [name, setName] = useState('');
+  const [name, setName] = useState("");
 
   const handleStart = () => {
     if (name.trim()) {
@@ -21,9 +21,10 @@ export default function Onboarding({ onComplete }: Props) {
       <div className="onboarding-icon">
         <SubjectIcon name="star" bg="#fef3c7" color="#f59e0b" size={36} />
       </div>
-      <h1>小星星启蒙学</h1>
+      <h1>小花启蒙学</h1>
       <p>
-        英语、拼音、数学<br />
+        英语、拼音、数学
+        <br />
         三科启蒙，每天一点点！
       </p>
       <input
@@ -31,9 +32,13 @@ export default function Onboarding({ onComplete }: Props) {
         placeholder="小朋友叫什么名字？"
         value={name}
         onChange={(e) => setName(e.target.value)}
-        onKeyDown={(e) => e.key === 'Enter' && handleStart()}
+        onKeyDown={(e) => e.key === "Enter" && handleStart()}
       />
-      <button className="btn btn-primary btn-block" onClick={handleStart} disabled={!name.trim()}>
+      <button
+        className="btn btn-primary btn-block"
+        onClick={handleStart}
+        disabled={!name.trim()}
+      >
         开始学习
       </button>
     </div>

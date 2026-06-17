@@ -1,23 +1,23 @@
-import type { CapacitorConfig } from '@capacitor/cli';
+import type { CapacitorConfig } from "@capacitor/cli";
 
 const config: CapacitorConfig = {
-  appId: 'com.starlearn.english',
-  appName: '小星星学英语',
-  webDir: 'dist',
+  appId: "com.starlearn.english",
+  appName: "小花学习启蒙",
+  webDir: "dist",
   server: {
-    androidScheme: 'https',
+    androidScheme: "https"
   },
   plugins: {
     SplashScreen: {
       launchShowDuration: 1500,
-      backgroundColor: '#fef9ef',
-      showSpinner: false,
+      backgroundColor: "#fef9ef",
+      showSpinner: false
     },
     StatusBar: {
-      style: 'LIGHT',
-      backgroundColor: '#fef9ef',
-    },
-  },
+      style: "LIGHT",
+      backgroundColor: "#fef9ef"
+    }
+  }
 };
 
 export default config;
