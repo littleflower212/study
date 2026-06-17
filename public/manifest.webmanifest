@@ -1,0 +1,20 @@
+{
+  "name": "小星星学英语",
+  "short_name": "小星星",
+  "description": "从零开始学英语 - 字母、单词、句子、儿歌",
+  "theme_color": "#ff6b6b",
+  "background_color": "#fef9ef",
+  "display": "standalone",
+  "orientation": "portrait",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

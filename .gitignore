@@ -1,0 +1,18 @@
+node_modules
+dist
+.DS_Store
+*.local
+
+# Android
+android/.gradle
+android/app/build
+android/build
+android/local.properties
+*.apk
+*.aab
+
+# iOS
+ios/App/build
+ios/App/Pods
+ios/DerivedData
+*.xcuserstate
